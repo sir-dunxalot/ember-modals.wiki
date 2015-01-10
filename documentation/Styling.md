@@ -46,13 +46,15 @@ All animations are based on the [great work of Codrops](https://github.com/codro
 
 ## Customizing Your own Styling
 
-You can use any combination of this addon's stylesheets and your own. All imported stylesheets will be prepended to your app's stylesheets so overriding CSS rules should be easy.
+You can use any combination of this addon's stylesheets and your own. All of these addon's imported stylesheets will be prepended to your app's stylesheets so overriding CSS rules in your own stylesheets should be easy.
 
 In your own stylesheets, you have a couple of options for animations elements.
 
 ### Advised Method
 
-The modal overlay element, which wraps all modal tempates, has an `aria-hidden` attribute. When the modal is shown, this value will change from `aria-hidden="true"` to `aria-hidden="false"`. Thus, add your 'showing' animation to the following hook:
+The modal overlay element, which wraps all modal tempates, has an `aria-hidden` attribute. When the modal is shown, this value will change from `aria-hidden="true"` to `aria-hidden="false"`.
+
+Thus, add your 'showing' animation to the following hook:
 
 ```css
 .overlay[aria-hidden="true"],
@@ -70,6 +72,8 @@ The hidden style can be added to `[aria-hidden]` or `[aria-hidden="true"]`:
   transition: opacity 0.5s;
 }
 ```
+
+Any styles that should apply to both situations can be applied to `.overlay` *or* `.overlay[aria-hidden]` depending on css specificity and the use case.
 
 ### Alternative Method
 

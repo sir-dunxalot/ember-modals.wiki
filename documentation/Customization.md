@@ -27,7 +27,7 @@ On `modal` property, you can customize the following properties:
 
 ### outlet
 
-`outlet` is the name of the outlet you will render the modal into. To change the default value, extend the modal controller in your app tree's:
+`outlet` is the name of the outlet you will render the modal into. To change the default value, extend the modal controller in your app:
 
 ```js
 // app/controllers/modal.js
@@ -39,11 +39,11 @@ export default ModalController.extend({
 });
 ```
 
-**warning**: Changing `outlet` whilst another modal is already rendered in the DOM may result in unexpected behaviour. For best performance, change outlet after all existing modals have been closed.
+**warning**: Changing `outlet` whilst another modal is already rendered in the DOM may result in unexpected behaviour. For best performance, change `outlet` after all existing modals have been closed.
 
 Property | Value
 ---------|--------
-name     | outlet
+name     | transitionDuration
 type     | String
 default  | 'modal'
 
@@ -81,7 +81,7 @@ export default ModalController.extend({
 });
 ```
 
-However, in most cases you will probably want to change the `modal` view's functionality. To do this just extend this addon's modal view as follows:
+In most cases you will probably want to change the `modal` view's functionality rather than override the `viewName`. To do this just extend this addon's modal view as follows (at the correct file path):
 
 ```js
 // app/views/modal.js
@@ -92,6 +92,8 @@ export default ModalView.extend({
   overlayClassName: 'fullscreen' // Overrides the modal view's default value of 'overlay'
 });
 ```
+
+------
 
 If you just want to change the layout that wraps the modal you don't have to extend the `modal` view. Simply specify a different template at the correct path:
 
@@ -106,9 +108,11 @@ If you just want to change the layout that wraps the modal you don't have to ext
 </div>
 ```
 
-You can reference the addon's original template files (located at `app/templates/`) for more info.
+You can reference the addon's original template files (located at `app/templates/`) for more info. You **must** remember to include `{{yield}}` in your template because it will be used as the `modal` view's `layout`.
 
-Alternatively, if you want to use muliple view for different modals, it is reccomended you extend this addon's modal view in a view with a different name:
+------
+
+If you want to use multiple views for different modals, it is reccomended you extend this addon's modal view in a view with a different name:
 
 ```js
 // app/views/other-modal-view.js
@@ -122,7 +126,7 @@ export default ModalView.extend({
 
 Then, from any controller, set the modal's `viewName` before calling `show()`. For example:
 
-```
+```js
 // app/controllers/some-route.js
 
 import Em from 'ember';
@@ -137,7 +141,9 @@ export default Em.ObjectController.extend({
 });
 ```
 
-**Warning**: If the view specified by `viewName` does not extend `modal-view` you are responsible for handling showing and closing functionality.
+If you want your next modal to use the default modal view, remember to reset `modal.viewName` before calling `show()`.
+
+**Warning**: If the view specified by `viewName` does not extend `modal-view` you are responsible for handling showing and closing functionality - you should use this addon's `addon/views/modal.js` for reference.
 
 Property | Value
 ---------|--------
@@ -145,12 +151,15 @@ name     | viewName
 type     | String
 default  | 'modal'
 
+------
 
 ## Animations
 
 Depending on your required browser support, you may use CSS transitions/animations, JavaScript animations, or a combination of both (e.g. a fallback for IE8 and IE9).
 
-If you're just using CSS animations then you should have to do anything to customize your modals. Just note that, if you're core transitions/animations run on an element other than `.modal` you will need to change `setTransitionDuration()` method in the `modal` view. Multiple hooks are available for you to animation the overlay and modal. See [[styling|Styling]] for more information.
+If you're just using CSS animations then you shouldn't have to customize your modals. Just note that, if your main transition or animation runs an element other than `.modal` you will need to change `setTransitionDuration()` method in the `modal` view to identify the correct CSS transition duration to sync your CSS and JS transition durations.
+
+Multiple hooks are available for you to animation the overlay and modal. See [[styling|Styling]] for more information.
 
 ### JS animations
 
@@ -212,6 +221,8 @@ export default ModalController.extend({
   transitionDuration: 1000
 });
 ```
+
+`this.$()` references the modal view element, which is the overlay by default.
 
 A number of animations are included with this addon and may be optionally imported into your application for plug-and-play functionality. These do not support IE9 and below. See [[styling|Styling]] for more information.
 

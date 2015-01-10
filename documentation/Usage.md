@@ -2,7 +2,7 @@ Previous: [[Installation]] | Next: [[Customization]]
 
 ------
 
-Core functionality is added to your application using the `modal` controller. The `modal` controller is injected into all your application's controllers giving you easy access to new public methods.
+Core functionality is added to your application using the `modal` controller. The `modal` controller is injected into all your application's controllers giving you easy access to new public methods throughout your application.
 
 - [Rendering a simple modal](#rendering-a-modal)
 - [Rendering a more advanced modal](#rendering-a-more-advanced-modal)
@@ -15,7 +15,7 @@ For a full list of the new methods and properties added to your appliation see t
 First, make sure you've added the `modal` outlet to your template(s):
 
 ```hbs
-// app/templates/application.hbs
+{{!--app/templates/application.hbs--}}
 
 {{outlet}}
 {{outlet 'modal'}}
@@ -23,7 +23,7 @@ First, make sure you've added the `modal` outlet to your template(s):
 
 The simplest way to render a modal is by calling `showModal()` from any controller. `showModal` accepts a single argument, which may be a string or an object depending on your use case.
 
-To render a modal in the current context (the route's controller) pass a **template name** as a string. The template will be rendered inside the `modal` view. For example, if we were to call `showModal` from isnide an action:
+To render a modal in the current context (the route's controller) pass a **template name** as a string. The template will be rendered inside the `modal` view. For example, if we were to call `showModal` from inside an action:
 
 ```js
 // app/controllers/index.js
@@ -71,7 +71,7 @@ export default Em.ObjectController.extend({
 });
 ```
 
-Inside your chosen template, the model is acessible as follows:
+Inside your chosen template, the model you pass is accessible as follows:
 
 ```hbs
 {{!--app/templates/confirm-choice.hbs--}}
@@ -82,7 +82,7 @@ Inside your chosen template, the model is acessible as follows:
 {{/with}}
 ```
 
-Please note, `model` is **not** set as the model on the specified controller. This gives you more flexibility over how you handle data without overriding the controller's existing content.
+Please note, `model` is **not** set as the model on the specified controller - it's set as the model on the modal controller. This gives you more flexibility over how you handle data without overriding the current route's controller's existing content.
 
 ## Rendering a More Advanced Modal
 
@@ -158,7 +158,9 @@ export default Em.ObjectController.extend({
 
 In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view (the default) with the `form` controller. The template will have access to `model` using `{{modal.model.someProperty}}` and the whole thing will be inserted into the `backup-modal` outlet in the application template.
 
-See [[customization|Customization]] for a better look at customizing the `modal` controller's properties.
+See [[customization|Customization]] for a better look at customizing the `modal` controller's properties - and what not to do.
+
+------
 
 ## Removing a Modal
 
@@ -185,7 +187,7 @@ export default Em.ObjectController.extend({
 
     // Do required task before closing modal
     _this.get('content').save().then(function() {
-      // Then clsoe modal
+      // Then close modal
       _this.get('modal').close();
     }, function(xhr) {
       // Else, keep modal open and show user the error
@@ -195,7 +197,7 @@ export default Em.ObjectController.extend({
 });
 ```
 
-Another use case might be using a modal to offer the user a choice between two different routes for navigation. In this situation, you might want to close the modal when the new route has begun loading and not before that point. So, in the route being transitioned to, you write:
+Another use case might be using a modal to offer the user a choice between two different routes for navigation. In this situation, you might want to close the modal when the new route has begun loading and not before that point. So, in the route being transitioned to, you can do:
 
 ```js
 // app/route/some-new-route.js
@@ -256,6 +258,8 @@ export default Em.ObjectController.extend({
 ```
 
 You may find it necessary to use promises and place the call to close the modal in the resolve callback.
+
+Alternatively, in a view's method you can use Ember's `send()` method or just do `this.get('controller.modal').close()`.
 
 ------
 
