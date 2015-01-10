@@ -2,5 +2,4 @@
 - [[Demo]]
 - [[Installation]]
 - [[Usage]]
-- [[Options]]
 - [[Styling]]

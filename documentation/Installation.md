@@ -1,17 +1,19 @@
 via NPM:
 
-```
+```shell
 npm install --save-dev ember-modals
 ```
 
 And then add the modal outlet to your application template:
 
-```
+```hbs
 // templates/application.hbs
 {{outlet 'modal'}}
 ```
 
-Please note, you can customize outlet names by [[extending the modal controller|Customization]]. You can even use multiple outlets!
+It's advised that your put the `modal` outlet after your application's `{{outlet}}` to avoid using z-index in unnecessary places.
+
+Please note, you can customize modal outlet names by [[extending the modal controller|Customization]]. You can even use multiple outlets!
 
 ------
 
