@@ -26,7 +26,7 @@ The simplest way to render a modal is by calling `showModal()` from any controll
 To render a modal in the current context (the route's controller) pass a **template name** as a string. The template will be rendered inside the `modal` view. For example, if we were to call `showModal` from inside an action:
 
 ```js
-// app/controllers/index.js
+// app/controllers/some-controller.js
 
 import Em from 'ember';
 
@@ -48,7 +48,7 @@ In the above example, `app/templates/confirm-choice` will be rendered inside the
 If you want more control over the context in which a modal is rendered, you can pass an combination of `template`, `controller`, and `model` as an object to the `showModal()` method. For example:
 
 ```js
-// app/controllers/index.js
+// app/controllers/some-controller.js
 
 import Em from 'ember';
 
@@ -99,7 +99,7 @@ modal.viewName // String
 A single property can be set as follows:
 
 ```js
-// app/controllers/index.js
+// app/controllers/some-controller.js
 
 import Em from 'ember';
 
@@ -114,7 +114,7 @@ export default Em.ObjectController.extend({
 Multiple properties can be set as follows:
 
 ```js
-// app/controllers/index.js
+// app/controllers/some-controller.js
 
 import Em from 'ember';
 
@@ -133,7 +133,7 @@ export default Em.ObjectController.extend({
 Once you have setup your modal as desired you must call `this.get('modal').show()` to render it with the correct properties. For example:
 
 ```js
-// app/controllers/index.js
+// app/controllers/some-controller.js
 
 import Em from 'ember';
 

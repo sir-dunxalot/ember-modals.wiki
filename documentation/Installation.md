@@ -9,6 +9,7 @@ And then add the modal outlet to your application template:
 ```hbs
 {{!--app/templates/application.hbs--}}
 
+{{outlet}}
 {{outlet 'modal'}}
 ```
 
