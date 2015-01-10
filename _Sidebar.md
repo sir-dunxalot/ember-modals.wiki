@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Demo]]
+- [[Demo]] - coming soon
 - [[Installation]]
 - [[Usage]]
 - [[Styling]]

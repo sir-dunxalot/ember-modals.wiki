@@ -1,4 +1,4 @@
-Here you will find documentation for Ember Flash Messages (`ember-flash-messages`), a customizable, lightweight Ember.js addon for displaying flash messages to users. [You can view the repo here](https://github.com/sir-dunxalot/ember-flash-messages).
+Here you will find documentation for Ember Modals (`ember-modals`). This addon's main function is providing a simple API for you to manage and customize modals in your JS whilst getting out of the way for styling and templating, allowing you to match your styleguide and mockups precisely.
 
 ## Documentation
 
