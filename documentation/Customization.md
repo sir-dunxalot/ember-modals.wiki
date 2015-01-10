@@ -6,6 +6,7 @@ This addon is built to be highly customizable. It's main function is providing a
 
 - [Modal controller properties](#modal-controller-properties)
 - [Changing core functionality](#changing-core-functionality)
+- [Animations](#animations)
 
 ## Modal Controller Properties
 
@@ -29,7 +30,7 @@ On this controller, you can customize the following properties:
 
 The name of the outlet you will render the modal into. To change this, extend the modal controller in your app tree's:
 
-```
+```js
 // app/controllers/modal.js
 
 import ModalController from 'ember-modals/controllers/modal';
@@ -50,7 +51,7 @@ default  | 'modal'
 
 The fallback duration of the modal's hide/show animation. If you set a css transition on the `.modal` element, that transition duration will be identified in the `modal` view and will override this value. Hence, it is a fallback unless you use JS for your modal animations.
 
-```
+```js
 // app/controllers/modal.js
 
 import ModalController from 'ember-modals/controllers/modal';
@@ -70,7 +71,7 @@ default  | 'modal'
 
 The name of the view to use to render your modal. This defaults to the application's `modal` view. Should you wish to change this view's functionality simply extend this addon's modal view. For example:
 
-```
+```js
 // app/views/modal.js
 import ModalView from 'ember-modals/views/modal';
 
@@ -81,8 +82,8 @@ export default ModalView.extend({
 
 If you just want to change the layout that wraps the modal you don't have to extend the `modal` view. Simply specify a different template at the correct path:
 
-```
-// app/templates/modal.hbs
+```hbs
+{{!--app/templates/modal.hbs--}}
 <div class="modal_wrapper-alt">
   <section class="modal">
     {{yield}}
@@ -94,7 +95,7 @@ You can reference the addon's original template files (located at `app/templates
 
 Alternatively, if you want to use muliple view for different modals, it is reccomended you extend this addon's modal view in a view with a different name:
 
-```
+```js
 // app/views/other-modal.js
 import ModalView from 'ember-modals/views/modal';
 
@@ -108,6 +109,76 @@ Property | Value
 name     | viewName
 type     | String
 default  | 'modal'
+
+
+## Animations
+
+Depending on your required browser support, you may use CSS transitions/animations, JavaScript animations, or a combination of both (e.g. a fallback for IE8 and IE9).
+
+If you're just using CSS animations then you should have to do anything to customize your modals. Just note that, if you're core transitions/animations run on an element other than `.modal` you will need to change `setTransitionDuration()` method in the `modal` view. Multiple hooks are available for you to animation the overlay and modal. See [[styling|Styling]] for more information.
+
+### JS animations
+
+To add JS animations to your modal (whether as a fallback or not), you should extend the `modal` view's `show()` and `hide()` methods whilst calling `this._super()`. For example:
+
+```js
+// app/views/modal.js
+import ModalView from 'ember-addons/views/modal';
+
+export default ModalView.extend({
+
+  hide: function() {
+    this._super(); // Make sure properties get set
+
+    // Then do animation
+    this.$().slideUp(this.get('transitionDuration'));
+  },
+
+  show: function() {
+    this._super(); // Make sure properties get set
+
+
+    // Then do animation
+    this.$().slideDown(this.get('transitionDuration'));
+  },
+
+});
+```
+
+**Warning**: If you do not call `_super()` you will have unexpected functionality, especially when trying to upgrade your version of `ember-modals`.
+
+You might, for example, decide to detect CSS transitions using Modernizr and supply a JS fallback animation using Velocity.js for older browsers. In this case you would do something like:
+
+```js
+// app/views/modal.js
+import ModalView from 'ember-addons/views/modal';
+
+export default ModalView.extend({
+
+  show: function() {
+    this._super(); // Make sure properties get set
+
+    if (!Modernizr.csstransitions) {
+      this.$().velocity('slideDown', this.get('transitionDuration'));
+    }
+
+  },
+
+});
+```
+
+And then set the transitionDuration for older browsers who won't allow the modal view to detect CSS transition durations:
+
+```js
+// app/controllers/modal.js
+import ModalController from 'ember-addons/controllers/modal';
+
+export default ModalController.extend({
+  transitionDuration: 1000
+});
+```
+
+A number of animations are included with this addon and may be optionally imported into your application for plug-and-play functionality. These do not support IE9 and below. See [[styling|Styling]] for more information.
 
 ------
 
