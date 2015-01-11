@@ -73,7 +73,7 @@ The hidden style can be added to `[aria-hidden]` or `[aria-hidden="true"]`:
 }
 ```
 
-Any styles that should apply to both situations can be applied to `.overlay` *or* `.overlay[aria-hidden]` depending on css specificity and the use case.
+Any styles that should apply to both situations can be applied to `.overlay`/`.overlay .modal` *or* `.overlay[aria-hidden]` depending on css specificity and the use case.
 
 ### Alternative Method
 
