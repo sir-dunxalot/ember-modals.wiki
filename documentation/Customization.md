@@ -122,7 +122,7 @@ default  | 'modal'
 
 ## Customizing the View
 
- To do this just extend this addon's modal view as follows (at the correct file path):
+In most cases you will probably want to change the `modal` view's functionality rather than override the `defaultView` option. To do this, extend `ember-modals/views/modal` in your app's modal view:
 
 ```js
 // app/views/modal.js
@@ -133,6 +133,8 @@ export default ModalView.extend({
   overlayClassName: 'fullscreen' // Overrides the modal view's default value of 'overlay'
 });
 ```
+
+This addon will automatically use your newly defined `modal` view.
 
 ------
 
