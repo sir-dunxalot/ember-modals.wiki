@@ -18,9 +18,11 @@ var app = new EmberApp({
 });
 ```
 
+
 ### Layout
 
 If `layout: true`, this will import styling to position the modal in the window.
+
 
 ### Style
 
@@ -28,6 +30,7 @@ If `style: true`, this will import basic styling for your modal by adding stylin
 - A transparent-black overlay
 - A clean white modal with size containment
 - A close icon
+
 
 ### Animation
 
@@ -74,6 +77,7 @@ The hidden style can be added to `[aria-hidden]` or `[aria-hidden="true"]`:
 ```
 
 Any styles that should apply to both situations can be applied to `.overlay`/`.overlay .modal` *or* `.overlay[aria-hidden]` depending on css specificity and the use case.
+
 
 ### Alternative Method
 

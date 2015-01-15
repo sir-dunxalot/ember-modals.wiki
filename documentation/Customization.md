@@ -4,10 +4,10 @@ Previous: [[Usage]] | Next: [[Styling]]
 
 This addon is built to be highly customizable. It's main function is providing a simple API for you to manage modals in your JS whilst getting out of the way for styling and templating, allowing you to match your styleguide and mockups precisely.
 
-[[_TOC__]]
+- [Changing core functionality](#changing-core-functionality)
+- [Customizing the view](#customizing-the-view)
+- [Animations](#animations)
 
-<!-- - [Changing core functionality](#changing-core-functionality)
-- [Animations](#animations) -->
 
 ## Changing Core Functionality
 
