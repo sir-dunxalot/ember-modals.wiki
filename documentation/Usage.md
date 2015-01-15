@@ -249,15 +249,15 @@ In order to effectively manage multiple outlets you must do three things:
 
 1. Use unique outlet names across all views
 2. Pass the outlet name when you call `closeModal()` or `close()` if it's different from the modal controller's `defaultOutletName`
-3. Add the `outletName` option to all outlets (see below)
+3. Add the `name` option to all outlets (see below)
 
-To ensure everything works as intended with multiple outlets, add `outletName` to each outlet with the *exact* name of the outlet:
+To ensure everything works as intended with multiple outlets, add `name` to each outlet with the *exact* name of the outlet:
 
 ```hbs
 {{!--app/templates/application.hbs--}}
 
-{{outlet 'modal' outletName='modal'}}
-{{outlet 'form-modal' outletName='form-modal'}}
+{{outlet 'modal' name='modal'}}
+{{outlet 'form-modal' name='form-modal'}}
 ```
 
 **Warning**: `ember-modals` currently only works with outlets where the view and template have the same name.
