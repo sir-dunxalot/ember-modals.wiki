@@ -7,6 +7,7 @@ Core functionality is added to your application using the `modal` controller. Th
 - [Rendering a simple modal](#rendering-a-modal)
 - [Rendering an advanced modal](#rendering-an-advanced-modal)
 - [Rendering a modal programatically](#rendering-a-modal-programatically)
+- [Using multiple outlets](#using-multiple-outlets)
 - [Removing a modal](#removing-a-modal)
 
 
@@ -208,9 +209,58 @@ export default Em.ObjectController.extend({
 
 In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view (the default) with the `form` controller. The template will have access to `model` using `{{modal.model.someProperty}}` and the whole thing will be inserted into the `backup-modal` outlet in the `application` template.
 
+`show()` accepts an optional argument - the `renderingOptions` object covered in [rendering an advanced modal](#rendering-an-advanced-modal). For example:
+
+```js
+// app/controllers/some-controller.js
+
+import Em from 'ember';
+
+export default Em.ObjectController.extend({
+
+  doSomeSetup: function() {
+    var modal = this.get('modal');
+
+    // Set the properties...
+    modal.setProperties({
+      template: 'confirm-choice'
+      controller, 'form'
+    });
+
+    // ... Then render the modal
+    modal.show({
+      outlet: 'form-modal',
+      parentView: 'form'
+    });
+  }
+});
+```
+
 See [[customization|Customization]] for a better look at customizing the `modal` controller's properties (and mistakes to avoid).
 
 ------
+
+
+## Using Multiple Outlets
+
+You can render modals and other views into different outlets in different parent views, as previously discussed. You can even show two modals at the same time. An example might be rendering a modal over a loading screen, both of which are rendered using `ember-modals`.
+
+In order to effectively manage multiple outlets you must do three things:
+
+1. Use unique outlet names across all views
+2. Pass the outlet name when you call `closeModal()` or `close()` if it's different from the modal controller's `defaultOutletName`
+3. Add the `outletName` option to all outlets (see below)
+
+To ensure everything works as intended with multiple outlets, add `outletName` to each outlet with the *exact* name of the outlet:
+
+```hbs
+{{!--app/templates/application.hbs--}}
+
+{{outlet 'modal' outletName='modal'}}
+{{outlet 'form-modal' outletName='form-modal'}}
+```
+
+**Warning**: `ember-modals` currently only works with outlets where the view and template have the same name.
 
 
 ## Removing a Modal
