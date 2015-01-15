@@ -4,8 +4,10 @@ Previous: [[Usage]] | Next: [[Styling]]
 
 This addon is built to be highly customizable. It's main function is providing a simple API for you to manage modals in your JS whilst getting out of the way for styling and templating, allowing you to match your styleguide and mockups precisely.
 
-- [Changing core functionality](#changing-core-functionality)
-- [Animations](#animations)
+[[_TOC__]]
+
+<!-- - [Changing core functionality](#changing-core-functionality)
+- [Animations](#animations) -->
 
 ## Changing Core Functionality
 
@@ -13,7 +15,7 @@ As was mentioned in [[usage|Usage]], the easiest way to render modals is using t
 
 The `modal` controller is injected into all your application's controllers and set as the `modal` property. Thus, calling `this.get('modal')` from any controller returns the singleton modal controller.
 
-On `modal` property, you can customize the following properties:
+On `modal` property, you can set the following properties:
 
 - `controller` (see warning)
 - `defaultOutlet`
@@ -107,7 +109,20 @@ export default ModalController.extend({
 });
 ```
 
-In most cases you will probably want to change the `modal` view's functionality rather than override the `defaultView`. To do this just extend this addon's modal view as follows (at the correct file path):
+In most cases, however, you will probably want to change the `modal` view's functionality rather than override the `defaultView`. Please read on to [customizing the view](#customizing-the-view)
+
+Property | Value
+---------|--------
+name     | defaultView
+type     | String
+default  | 'modal'
+
+------
+
+
+## Customizing the View
+
+ To do this just extend this addon's modal view as follows (at the correct file path):
 
 ```js
 // app/views/modal.js
@@ -172,12 +187,6 @@ export default Em.ObjectController.extend({
 You next modal will still use the `defaultView` view for the modal. If you know you're going to use a certain view for a while you might prefer to set `defaultView` programatically and then change it back at a later point in time.
 
 **Warning**: If the view specified by `defaultView` does not extend `modal-view` you are responsible for handling showing and closing functionality - you should use this addon's `addon/views/modal.js` for reference. However, **it is highly reccomended that every view you use for `defaultView` extends `ember-modals/views/modal`.**
-
-Property | Value
----------|--------
-name     | defaultView
-type     | String
-default  | 'modal'
 
 ------
 

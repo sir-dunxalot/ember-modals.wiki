@@ -4,11 +4,13 @@ Previous: [[Installation]] | Next: [[Customization]]
 
 Core functionality is added to your application using the `modal` controller. The `modal` controller is injected into all your application's controllers giving you easy access to new public methods throughout your application.
 
-- [Rendering a simple modal](#rendering-a-modal)
+[[_TOC_]]
+
+<!-- - [Rendering a simple modal](#rendering-a-modal)
 - [Rendering an advanced modal](#rendering-an-advanced-modal)
 - [Rendering a modal programatically](#rendering-a-modal-programatically)
 - [Using multiple outlets](#using-multiple-outlets)
-- [Removing a modal](#removing-a-modal)
+- [Removing a modal](#removing-a-modal) -->
 
 
 ## Rendering a Modal
