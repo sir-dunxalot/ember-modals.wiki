@@ -5,10 +5,10 @@ Previous: [[Installation]] | Next: [[Customization]]
 Core functionality is added to your application using the `modal` controller. The `modal` controller is injected into all your application's controllers giving you easy access to new public methods throughout your application.
 
 - [Rendering a simple modal](#rendering-a-modal)
-- [Rendering a more advanced modal](#rendering-a-more-advanced-modal)
-- [Removing a modal](#rendering-a-modal)
+- [Rendering an advanced modal](#rendering-an-advanced-modal)
+- [Rendering a modal programatically](#rendering-a-modal-programatically)
+- [Removing a modal](#removing-a-modal)
 
-For a full list of the new methods and properties added to your appliation see the [[API]].
 
 ## Rendering a Modal
 
@@ -23,7 +23,7 @@ First, make sure you've added the `modal` outlet to your template(s):
 
 The simplest way to render a modal is by calling `showModal()` from any controller. `showModal` accepts a single argument, which may be a string or an object depending on your use case.
 
-To render a modal in the current context (the route's controller) pass a **template name** as a string. The template will be rendered inside the `modal` view. For example, if we were to call `showModal` from inside an action:
+To render a modal in the current context (the route's controller) pass a **template name** as a string. By default, the template will be rendered inside the `modal` view. For example, if we were to call `showModal` from inside an action:
 
 ```js
 // app/controllers/some-controller.js
@@ -41,11 +41,14 @@ export default Em.ObjectController.extend({
 });
 ```
 
-In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view. This is essentially an extension of your current route's template - just seperated visually - and you can bind properties in the `confirm-choice` template as if it was the route's template.
+In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view. This is essentially an extension of your current route's template - just seperated visually - and you can bind properties in the `confirm-choice` template as if it was part of the route's template.
 
 ------
 
-If you want more control over the context in which a modal is rendered, you can pass an combination of `template`, `controller`, and `model` as an object to the `showModal()` method. For example:
+
+## Rendering an Advanced Modal
+
+If you want control over the context in which a modal is rendered, you can pass any combination of `template`, `controller`, `model`, and `view` as an object to the `showModal()` method. For example:
 
 ```js
 // app/controllers/some-controller.js
@@ -82,18 +85,65 @@ Inside your chosen template, the model you pass is accessible as follows:
 {{/with}}
 ```
 
-Please note, `model` is **not** set as the model on the specified controller - it's set as the model on the modal controller. This gives you more flexibility over how you handle data without overriding the current route's controller's existing content.
+Please note, `model` is **not** set as the model on the specified controller - it's set as the model on the *modal* controller. This gives you more flexibility over how you handle data without overriding the current route's controller's existing content.
 
-## Rendering a More Advanced Modal
-
-Should you wish to have *even more* control over the rendering of a modal, you can set the following properties from any controller:
+`showModal` accepts an options as a second argument called `renderingOptions`. `renderingOptions` can have any combination of the following properties:
 
 ```js
-modal.controllerName // String
+// app/controllers/some-controller.js
+
+import Em from 'ember';
+
+export default Em.ObjectController.extend({
+
+  actions: {
+    confirm: function() {
+      this.showModal({
+        template: 'confirm-choice'
+      }, {
+        outlet: 'loading-screen', // Defaults to 'modal'
+        parentView: 'index' // Defaults to 'application'
+      });
+    }
+  }
+
+});
+```
+
+Whether you specify `outlet`, `parentView`, or both, the outlet must be found in the specified or default view's template. For example, the above rendering options correspond to the following template:
+
+```hbs
+{{!--app/tamplates/index.hbs--}}
+
+{{outlet 'loading-screen'}}
+```
+
+**Warning**: If you use the same named outlet in different views you will see unexpected behaviour.
+
+As you can imagine, this allows you to use `ember-modals` for much more than just dialog-like UI. This addon can manage outlets throughout your application.
+
+**Warning**: If the `templateName` of the view specified using `parentView` has a different name from the view (e.g. your `index` view uses a template called `home`) you will not be able to use the built in rendering methods.
+
+------
+
+
+## Rendering a Modal Programtically
+
+Should you wish to have more control over the rendering of a modal, you can set the following properties from any controller.
+
+**Warning**: Manipulating the modal using `get` and `set` method is not recommended and can lead to unexpected behaviour when using multiple outlets. Where possible use the `showModal` method.
+
+```js
+modal.controller // String
 modal.model // Object
-modal.outlet // String
-modal.templateName // String
-modal.viewName // String
+modal.template // String
+modal.view // String
+
+modal.defaultOutlet // String
+modal.defaultParentView // String
+modal.defaultView // String
+
+modal.transitionDuration // Number
 ```
 
 A single property can be set as follows:
@@ -122,8 +172,8 @@ export default Em.ObjectController.extend({
 
   doSomeSetup: function() {
     this.get('modal').setProperties({
-      controllerName, 'form',
-      outlet: 'backup-modal',
+      controller, 'form',
+      defaultOutlet: 'backup-modal',
       model: this.get('content')
     });
   }
@@ -144,9 +194,9 @@ export default Em.ObjectController.extend({
 
     // Set the properties...
     modal.setProperties({
-      templateName: 'confirm-choice'
-      controllerName, 'form',
-      outlet: 'backup-modal',
+      template: 'confirm-choice'
+      controller, 'form',
+      defaultOutlet: 'backup-modal',
       model: this.get('content')
     });
 
@@ -156,11 +206,12 @@ export default Em.ObjectController.extend({
 });
 ```
 
-In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view (the default) with the `form` controller. The template will have access to `model` using `{{modal.model.someProperty}}` and the whole thing will be inserted into the `backup-modal` outlet in the application template.
+In the above example, `app/templates/confirm-choice` will be rendered inside the `modal` view (the default) with the `form` controller. The template will have access to `model` using `{{modal.model.someProperty}}` and the whole thing will be inserted into the `backup-modal` outlet in the `application` template.
 
-See [[customization|Customization]] for a better look at customizing the `modal` controller's properties - and what not to do.
+See [[customization|Customization]] for a better look at customizing the `modal` controller's properties (and mistakes to avoid).
 
 ------
+
 
 ## Removing a Modal
 
@@ -215,6 +266,25 @@ export default Em.Route.extend({
 });
 ```
 
+`close()` accepts an optional argument. This should be a string referencing the name of the outlet to remove the modal from. You will only need to use this when the modal is in an outlet that is different from the modal controller's `defaultOutlet` property.
+
+```js
+// app/route/some-new-route.js
+
+import Em from 'ember';
+
+export default Em.Route.extend({
+
+  // Close the modal that was opened in a previous route.
+  setupController: function(controller, model) {
+    this._super(controller, model); // Default route functionality
+    controller.get('modal').close('loading-screen'); // Name of outlet
+  }
+
+});
+```
+
+
 ### From a View
 
 You may close a modal from inside any view or template by sending the `closeModal` action. The close `modalAction` just proxies the method of closing from the controller.
@@ -227,7 +297,17 @@ This is a very common way of closing a modal from the modal layout or template. 
 <button {{action 'closeModal'}}>Close</button>
 ```
 
-The `closeModal` action accepts no arguments.
+As previously mentioned, you can pass the outlet name to the `closeModal` action. This is only necessary if the modal is in a different outlet than the one named by the modal controller's `defaultOutlet` property.
+
+In any view extended from `ember-modals/views/modal`, you will have access to the `outlet` property for this very occasion:
+
+```hbs
+{{!--app/views/some-modal-content.hbs--}}
+
+<button {{action 'closeModal' view.outlet}}>Close</button>
+```
+
+Simple!
 
 If you want to do some other handling as well as closing the modal then you should probably write a custom action that closes the modal from your controller. For example:
 

@@ -1,7 +1,7 @@
 via NPM:
 
 ```shell
-npm install --save-dev ember-modals
+ember install:addon ember-modals
 ```
 
 And then add the modal outlet to your application template:
@@ -15,7 +15,7 @@ And then add the modal outlet to your application template:
 
 It's advised that your put the `modal` outlet after your application's `{{outlet}}` to avoid using z-index in unnecessary places in your CSS.
 
-Please note, you can customize modal outlet names by [[extending the modal controller|Customization]]. You can even use multiple outlets!
+Please note, you can customize modal outlet names by [[extending the modal controller|Customization]]. You can even use [[multiple outlets||Usage#rendering-an-advanced-modal]].
 
 ------
 
