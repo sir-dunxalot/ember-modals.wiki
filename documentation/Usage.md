@@ -114,7 +114,7 @@ export default Em.ObjectController.extend({
 Whether you specify `outlet`, `parentView`, or both, the outlet must be found in the specified or default view's template. For example, the above rendering options correspond to the following template:
 
 ```hbs
-{{!--app/tamplates/index.hbs--}}
+{{!--app/templates/index.hbs--}}
 
 {{outlet 'loading-screen'}}
 ```
