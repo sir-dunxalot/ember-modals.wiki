@@ -21,6 +21,20 @@ It's advised that your put the `modal` outlet after your application's `{{outlet
 
 Please note, you can customize modal outlet names by [[extending the modal controller|Customization]]. You can even use multiple outlets.
 
+Then, add the application route mixin to your app:
+
+```js
+// app/routes/application.js
+
+import Ember from 'ember';
+import ApplicationRouteMixin from 'ember-modals/mixins/routes/application';
+
+export default Ember.Route.extend(
+  ApplicationRouteMixin, {
+
+});
+```
+
 ------
 
 Next: [[Usage]]
