@@ -248,7 +248,7 @@ You can render modals and other views into different outlets in different parent
 In order to effectively manage multiple outlets you must do three things:
 
 1. Use unique outlet names across all views
-2. Pass the outlet name when you call `closeModal()` or `close()` if it's different from the modal controller's `defaultOutletName`
+2. Pass the outlet name when you call `hide()` if it's different from the modal controller's `defaultOutletName`
 3. Add the `name` option to all outlets (see below)
 
 To ensure everything works as intended with multiple outlets, add `name` to each outlet with the *exact* name of the outlet:
@@ -289,7 +289,7 @@ export default Em.ObjectController.extend({
     // Do required task before closing modal
     _this.get('content').save().then(function() {
       // Then close modal
-      _this.get('modal').close();
+      _this.get('modal').hide();
     }, function(xhr) {
       // Else, keep modal open and show user the error
     });
@@ -310,13 +310,13 @@ export default Em.Route.extend({
   // Close the modal that was opened in a previous route.
   setupController: function(controller, model) {
     this._super(controller, model); // Default route functionality
-    controller.get('modal').close();
+    controller.get('modal').hide();
   }
 
 });
 ```
 
-`close()` accepts an optional argument. This should be a string referencing the name of the outlet to remove the modal from. You will only need to use this when the modal is in an outlet that is different from the modal controller's `defaultOutlet` property.
+`hide()` accepts an optional argument. This should be a string referencing the name of the outlet to remove the modal from. You will only need to use this when the modal is in an outlet that is different from the modal controller's `defaultOutlet` property.
 
 ```js
 // app/route/some-new-route.js
@@ -328,7 +328,7 @@ export default Em.Route.extend({
   // Close the modal that was opened in a previous route.
   setupController: function(controller, model) {
     this._super(controller, model); // Default route functionality
-    controller.get('modal').close('loading-screen'); // Name of outlet
+    controller.get('modal').hide('loading-screen'); // Name of outlet
   }
 
 });
@@ -380,7 +380,7 @@ export default Em.ObjectController.extend({
   actions: {
     continue: {
       this.doTheThing(); // Do whatever it is you need to do
-      this.get('modal').close(); // Then close the mdoal
+      this.get('modal').hide(); // Then close the mdoal
     }
   }
 
