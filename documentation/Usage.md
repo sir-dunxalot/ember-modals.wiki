@@ -19,7 +19,7 @@ First, make sure you've added the `modal` outlet to your template(s):
 {{!--app/templates/application.hbs--}}
 
 {{outlet}}
-{{outlet 'modal'}}
+{{outlet 'modal' name='modal'}}
 ```
 
 The simplest way to render a modal is by calling `showModal()` from any controller. `showModal` accepts a single argument, which may be a string or an object depending on your use case.
