@@ -14,7 +14,7 @@ And then add the modal outlet to your application template:
 {{!--app/templates/application.hbs--}}
 
 {{outlet}}
-{{outlet 'modal'}}
+{{outlet 'modal' name='modal'}}
 ```
 
 It's advised that your put the `modal` outlet after your application's `{{outlet}}` to avoid using z-index in unnecessary places in your CSS.
