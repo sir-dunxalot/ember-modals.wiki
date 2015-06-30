@@ -272,9 +272,9 @@ There are two ways to remove a modal, depending on your situation:
 
 ### From a Controller
 
-To close the modal from any controller call `this.get('modal').close()`.
+To close the modal from any controller call `this.get('modal').hide()`.
 
-This is the most common way of closing a modal. For example, you will handle the user's response from some modal UI, save the response in the controller, and then close the modal *only* after a succesful save. For example:
+This is the most common way of closing a modal. For example, you will handle the user's response from some modal UI, save the response in the controller, and then close the modal *only* after a successful save. For example:
 
 ```js
 // app/controllers/some-form.js
@@ -389,7 +389,7 @@ export default Em.ObjectController.extend({
 
 You may find it necessary to use promises and place the call to close the modal in the resolve callback.
 
-Alternatively, in a view's method you can use Ember's `send()` method or just do `this.get('controller.modal').close()`.
+Alternatively, in a view's method you can use Ember's `send()` method or just do `this.get('controller.modal').hide()`.
 
 ------
 
